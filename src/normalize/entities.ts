@@ -445,6 +445,7 @@ export const ActionOptions = new Entity({
 	tn: 'tagNames',
 	f: 'flags',
 	zid: 'zimbraId',
+	gt: 'granteeType',
 	d: 'address',
 	grant: ACLGrant
 });
@@ -558,6 +559,7 @@ export const SearchResponse = new Entity({
 	c: ['conversations', SearchConversation],
 	cn: ['contacts', Contact],
 	appt: ['appointments', CalendarItemHitInfo],
+	task: ['tasks', CalendarItemHitInfo],
 	doc: ['documents', Document],
 	hit: Hit
 });

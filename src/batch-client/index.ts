@@ -1475,7 +1475,7 @@ export class ZimbraBatchClient {
 
 			return {
 				...normalized,
-				tasks: normalized.task ? normalized.task.map(normalize(CalendarItemHitInfo)) : []
+				tasks: normalized.tasks || []
 			};
 		});
 

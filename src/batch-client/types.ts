@@ -191,6 +191,7 @@ export interface SaveDocumentInput {
 export interface SearchOptions {
 	calExpandInstEnd?: number;
 	calExpandInstStart?: number;
+	allowableTaskStatus?: string;
 	cursor?: Cursor;
 	fetch?: string;
 	fullConversation?: boolean;
@@ -260,8 +261,10 @@ export interface LoginOptions {
 export interface ActionOptions {
 	color?: number;
 	constraints?: string;
+	excludeFreeBusy?: boolean;
 	flags?: string;
 	folderId?: string;
+	granteeType?: string;
 	id?: string;
 	ids?: Array<string>;
 	isBatchOperation?: boolean;
