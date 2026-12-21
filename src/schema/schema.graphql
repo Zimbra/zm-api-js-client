@@ -18,6 +18,12 @@ enum SortBy {
 	readDesc
 	sizeAsc
 	sizeDesc
+	taskDueAsc
+	taskDueDesc
+	taskStatusAsc
+	taskStatusDesc
+	taskPercCompletedAsc
+	taskPercCompletedDesc
 }
 
 enum ExternalSendersType {
@@ -1547,6 +1553,8 @@ type AccountInfoAttrs {
 	zimbraSignupAffiliate: String
 	zimbraSignupRecoveryEmail: String
 	zimbraFeatureTasksEnabled: Boolean
+	zimbraFeatureCalendarReminderDeviceEmailEnabled: Boolean
+	zimbraMailHighlightObjectsMaxSize: Int
 	zimbraTrialExpirationDate: String
 	zimbraTrialConvertAtExpiration: Boolean
 	zimbraHierarchicalAddressBookRoot: String
@@ -1704,6 +1712,12 @@ type Preferences {
 	zimbraPrefReadingPaneEnabled: Boolean
 	zimbraPrefReadingPaneLocation: ReadingPaneLocation
 	zimbraPrefBriefcaseReadingPaneLocation: ReadingPaneLocation
+	zimbraPrefTasksReadingPaneLocation: ReadingPaneLocation
+	zimbraPrefTasksFilterBy: String
+	zimbraPrefShowSelectionCheckbox: Boolean
+	zimbraCalendarReminderDeviceEmail: String
+	zimbraPrefCalendarReminderSoundsEnabled: Boolean
+	zimbraPrefCalendarReminderFlashTitle: Boolean
 	zimbraPrefPasswordRecoveryAddress: String
 	zimbraPrefPasswordRecoveryAddressStatus: PasswordRecoveryAddressStatus
 	zimbraPrefSaveToSent: Boolean
@@ -2657,6 +2671,8 @@ input FolderActionInput {
 	color: Int,
 	rgb: String,
 	retentionPolicy: [RetentionPolicyInput]
+	excludeFreeBusy: Boolean
+	granteeType: String
 }
 
 input RetentionPolicyInput {
@@ -2798,6 +2814,12 @@ input PreferencesInput {
 	zimbraPrefReadingPaneEnabled: Boolean
 	zimbraPrefReadingPaneLocation: ReadingPaneLocation
 	zimbraPrefBriefcaseReadingPaneLocation: ReadingPaneLocation
+	zimbraPrefTasksReadingPaneLocation: ReadingPaneLocation
+	zimbraPrefTasksFilterBy: String
+	zimbraPrefShowSelectionCheckbox: Boolean
+	zimbraCalendarReminderDeviceEmail: String
+	zimbraPrefCalendarReminderSoundsEnabled: Boolean
+	zimbraPrefCalendarReminderFlashTitle: Boolean
 	zimbraPrefSaveToSent: Boolean
 	zimbraPrefShowFragments: Boolean
 	zimbraPrefSlackCalendarReminderEnabled: Boolean
@@ -3602,6 +3624,8 @@ type Query {
 		limit: Int!
 		offset: Int!
 		types: SearchType
+		sortBy: SortBy
+		allowableTaskStatus: String
 	): SearchResponse
 	getAppSpecificPasswords: AppSpecificPasswordsResponse
 	getAvailableLocales: [Locale]

@@ -102,6 +102,7 @@ export type AccountInfoAttrs = {
   zimbraFeatureBasicOneToOneChatEnabled?: Maybe<Scalars['Boolean']['output']>;
   zimbraFeatureBriefcasesEnabled?: Maybe<Scalars['Boolean']['output']>;
   zimbraFeatureCalendarEnabled?: Maybe<Scalars['Boolean']['output']>;
+  zimbraFeatureCalendarReminderDeviceEmailEnabled?: Maybe<Scalars['Boolean']['output']>;
   zimbraFeatureChangePasswordEnabled?: Maybe<Scalars['Boolean']['output']>;
   zimbraFeatureContactsEnabled?: Maybe<Scalars['Boolean']['output']>;
   zimbraFeatureConversationsEnabled?: Maybe<Scalars['Boolean']['output']>;
@@ -156,6 +157,7 @@ export type AccountInfoAttrs = {
   zimbraMailAlias?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
   zimbraMailAttachmentMaxSize?: Maybe<Scalars['Float']['output']>;
   zimbraMailBlacklistMaxNumEntries?: Maybe<Scalars['Int']['output']>;
+  zimbraMailHighlightObjectsMaxSize?: Maybe<Scalars['Int']['output']>;
   zimbraMailIdleSessionTimeout?: Maybe<Scalars['String']['output']>;
   zimbraMailQuota?: Maybe<Scalars['String']['output']>;
   zimbraMailSignatureMaxLength?: Maybe<Scalars['Float']['output']>;
@@ -1870,8 +1872,10 @@ export type FolderActionCheckCalendarInput = {
 
 export type FolderActionInput = {
   color?: InputMaybe<Scalars['Int']['input']>;
+  excludeFreeBusy?: InputMaybe<Scalars['Boolean']['input']>;
   folderId?: InputMaybe<Scalars['ID']['input']>;
   grant?: InputMaybe<Array<InputMaybe<GrantInput>>>;
+  granteeType?: InputMaybe<Scalars['String']['input']>;
   id: Scalars['ID']['input'];
   name?: InputMaybe<Scalars['String']['input']>;
   op: Scalars['String']['input'];
@@ -3502,6 +3506,7 @@ export enum PrefMailSendReadReceipts {
 
 export type Preferences = {
   __typename?: 'Preferences';
+  zimbraCalendarReminderDeviceEmail?: Maybe<Scalars['String']['output']>;
   zimbraPrefAppleIcalDelegationEnabled?: Maybe<Scalars['Boolean']['output']>;
   zimbraPrefAutoAddAppointmentsToCalendar?: Maybe<Scalars['Boolean']['output']>;
   zimbraPrefBriefcaseReadingPaneLocation?: Maybe<ReadingPaneLocation>;
@@ -3511,6 +3516,8 @@ export type Preferences = {
   zimbraPrefCalendarFirstDayOfWeek?: Maybe<Scalars['Int']['output']>;
   zimbraPrefCalendarInitialView?: Maybe<PrefCalendarInitialView>;
   zimbraPrefCalendarReminderEmail?: Maybe<Scalars['String']['output']>;
+  zimbraPrefCalendarReminderFlashTitle?: Maybe<Scalars['Boolean']['output']>;
+  zimbraPrefCalendarReminderSoundsEnabled?: Maybe<Scalars['Boolean']['output']>;
   zimbraPrefCalendarShowDeclinedMeetings?: Maybe<Scalars['Boolean']['output']>;
   zimbraPrefCalendarShowPastDueReminders?: Maybe<Scalars['Boolean']['output']>;
   zimbraPrefCalendarToasterEnabled?: Maybe<Scalars['Boolean']['output']>;
@@ -3568,16 +3575,20 @@ export type Preferences = {
   zimbraPrefSharedAddrBookAutoCompleteEnabled?: Maybe<Scalars['Boolean']['output']>;
   zimbraPrefShowAllNewMailNotifications?: Maybe<Scalars['Boolean']['output']>;
   zimbraPrefShowFragments?: Maybe<Scalars['Boolean']['output']>;
+  zimbraPrefShowSelectionCheckbox?: Maybe<Scalars['Boolean']['output']>;
   zimbraPrefSlackCalendarReminderEnabled?: Maybe<Scalars['Boolean']['output']>;
   zimbraPrefSortOrder?: Maybe<Scalars['String']['output']>;
   zimbraPrefSpellDictionary?: Maybe<Scalars['String']['output']>;
   zimbraPrefTagTreeOpen?: Maybe<Scalars['Boolean']['output']>;
+  zimbraPrefTasksFilterBy?: Maybe<Scalars['String']['output']>;
+  zimbraPrefTasksReadingPaneLocation?: Maybe<ReadingPaneLocation>;
   zimbraPrefTimeZoneId?: Maybe<Scalars['String']['output']>;
   zimbraPrefUseTimeZoneListInCalendar?: Maybe<Scalars['Boolean']['output']>;
   zimbraPrefWebClientOfflineBrowserKey?: Maybe<Scalars['String']['output']>;
 };
 
 export type PreferencesInput = {
+  zimbraCalendarReminderDeviceEmail?: InputMaybe<Scalars['String']['input']>;
   zimbraPrefAppleIcalDelegationEnabled?: InputMaybe<Scalars['Boolean']['input']>;
   zimbraPrefAutoAddAppointmentsToCalendar?: InputMaybe<Scalars['Boolean']['input']>;
   zimbraPrefBriefcaseReadingPaneLocation?: InputMaybe<ReadingPaneLocation>;
@@ -3587,6 +3598,8 @@ export type PreferencesInput = {
   zimbraPrefCalendarFirstDayOfWeek?: InputMaybe<Scalars['Int']['input']>;
   zimbraPrefCalendarInitialView?: InputMaybe<PrefCalendarInitialView>;
   zimbraPrefCalendarReminderEmail?: InputMaybe<Scalars['String']['input']>;
+  zimbraPrefCalendarReminderFlashTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  zimbraPrefCalendarReminderSoundsEnabled?: InputMaybe<Scalars['Boolean']['input']>;
   zimbraPrefCalendarShowDeclinedMeetings?: InputMaybe<Scalars['Boolean']['input']>;
   zimbraPrefCalendarShowPastDueReminders?: InputMaybe<Scalars['Boolean']['input']>;
   zimbraPrefCalendarToasterEnabled?: InputMaybe<Scalars['Boolean']['input']>;
@@ -3642,9 +3655,12 @@ export type PreferencesInput = {
   zimbraPrefSharedAddrBookAutoCompleteEnabled?: InputMaybe<Scalars['Boolean']['input']>;
   zimbraPrefShowAllNewMailNotifications?: InputMaybe<Scalars['Boolean']['input']>;
   zimbraPrefShowFragments?: InputMaybe<Scalars['Boolean']['input']>;
+  zimbraPrefShowSelectionCheckbox?: InputMaybe<Scalars['Boolean']['input']>;
   zimbraPrefSlackCalendarReminderEnabled?: InputMaybe<Scalars['Boolean']['input']>;
   zimbraPrefSortOrder?: InputMaybe<Scalars['String']['input']>;
   zimbraPrefTagTreeOpen?: InputMaybe<Scalars['Boolean']['input']>;
+  zimbraPrefTasksFilterBy?: InputMaybe<Scalars['String']['input']>;
+  zimbraPrefTasksReadingPaneLocation?: InputMaybe<ReadingPaneLocation>;
   zimbraPrefTimeZoneId?: InputMaybe<Scalars['String']['input']>;
   zimbraPrefUseTimeZoneListInCalendar?: InputMaybe<Scalars['Boolean']['input']>;
   zimbraPrefWebClientOfflineBrowserKey?: InputMaybe<Scalars['String']['input']>;
@@ -3952,9 +3968,11 @@ export type QueryGetScratchCodesArgs = {
 
 
 export type QueryGetTasksArgs = {
+  allowableTaskStatus?: InputMaybe<Scalars['String']['input']>;
   limit: Scalars['Int']['input'];
   offset: Scalars['Int']['input'];
   query: Scalars['String']['input'];
+  sortBy?: InputMaybe<SortBy>;
   types?: InputMaybe<SearchType>;
 };
 
@@ -4592,7 +4610,13 @@ export enum SortBy {
   SizeAsc = 'sizeAsc',
   SizeDesc = 'sizeDesc',
   SubjAsc = 'subjAsc',
-  SubjDesc = 'subjDesc'
+  SubjDesc = 'subjDesc',
+  TaskDueAsc = 'taskDueAsc',
+  TaskDueDesc = 'taskDueDesc',
+  TaskPercCompletedAsc = 'taskPercCompletedAsc',
+  TaskPercCompletedDesc = 'taskPercCompletedDesc',
+  TaskStatusAsc = 'taskStatusAsc',
+  TaskStatusDesc = 'taskStatusDesc'
 }
 
 export type StringContent = {
